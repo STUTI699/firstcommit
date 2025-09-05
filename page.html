@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body {
+                font-family: 'Segoe UI', Arial, sans-serif;
+                background: #f4f7fa;
+                margin: 0;
+                min-height: 100vh;
+            }
+            .card {
+                display: none;
+                position: fixed;
+                top: 50%; left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, #e3f0ff 0%, #ffffff 100%);
+                padding: 32px 28px 24px 28px;
+                border: none;
+                box-shadow: 0 8px 32px rgba(0, 85, 255, 0.18), 0 2px 8px rgba(0,0,0,0.08);
+                z-index: 1000;
+                min-width: 340px;
+                border-radius: 16px;
+                text-align: center;
+                animation: popIn 0.3s ease;
+            }
+            @keyframes popIn {
+                0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+                100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            }
+            .overlay {
+                display: none;
+                position: fixed;
+                top: 0; left: 0;
+                width: 100vw; height: 100vh;
+                background: rgba(0,0,0,0.25);
+                z-index: 999;
+                backdrop-filter: blur(2px);
+            }
+            .show {
+                display: block !important;
+            }
+            .close-btn {
+                background: linear-gradient(90deg, #0055ff 0%, #00c6ff 100%);
+                color: #fff;
+                border: none;
+                padding: 8px 20px;
+                border-radius: 24px;
+                cursor: pointer;
+                font-size: 1rem;
+                font-weight: 500;
+                box-shadow: 0 2px 8px rgba(0,85,255,0.12);
+                margin-bottom: 16px;
+                transition: background 0.2s;
+            }
+            .close-btn:hover {
+                background: linear-gradient(90deg, #003399 0%, #0099cc 100%);
+            }
+            .card h2 {
+                margin-top: 0;
+                color: #0055ff;
+                font-size: 1.5rem;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+            }
+            .card p {
+                color: #333;
+                font-size: 1.05rem;
+                margin-bottom: 0;
+            }
+            .show-btn {
+                background: linear-gradient(90deg, #0055ff 0%, #00c6ff 100%);
+                color: #fff;
+                border: none;
+                padding: 12px 32px;
+                border-radius: 24px;
+                cursor: pointer;
+                font-size: 1.1rem;
+                font-weight: 600;
+                box-shadow: 0 2px 8px rgba(0,85,255,0.12);
+                margin: 48px auto 0 auto;
+                display: block;
+                transition: background 0.2s;
+            }
+            .show-btn:hover {
+                background: linear-gradient(90deg, #003399 0%, #0099cc 100%);
+            }
+        </style>
+    </head>
+    <body>
+    <button class="show-btn" onclick="showCard()">Show Pop Card</button>
+        <div class="overlay" id="overlay" onclick="hideCard()"></div>
+        <div class="card" id="popCard">
+            <button class="close-btn" onclick="hideCard()">Close</button>
+            <h2>Pop Card Title</h2>
+            <p>This is a pop-up card. You can put any content here. <br>It is styled for a modern, clean look.</p>
+        </div>
+        <script>
+            function showCard() {
+                document.getElementById('popCard').classList.add('show');
+                document.getElementById('overlay').classList.add('show');
+            }
+            function hideCard() {
+                document.getElementById('popCard').classList.remove('show');
+                document.getElementById('overlay').classList.remove('show');
+            }
+        </script>
+    </body>
+</html>
